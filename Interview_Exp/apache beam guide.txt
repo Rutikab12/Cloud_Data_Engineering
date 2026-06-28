@@ -1,0 +1,135 @@
+Day 1: Introduction to Apache Beam & Dataflow
+Overview of Apache Beam:
+Understand what Apache Beam is and how it works as an unified stream and batch data processing model.
+Learn the core concepts of Beam, including PCollections, Transforms, and Pipeline.
+Review Beam's language SDKs, focusing on the Python SDK for your learning.
+
+Introduction to Google Cloud Dataflow:
+Understand what Google Cloud Dataflow is and how it is built on Apache Beam for fully managed stream and batch processing.
+Learn how Dataflow integrates with other GCP services (BigQuery, Pub/Sub, Cloud Storage, etc.).
+
+Key Concepts:
+Pipeline: Define the stages for your data processing workflow.
+Transforms: Learn about the different types of Beam transforms: Map, Filter, GroupBy, etc.
+PCollections: Understand how data is represented in Beam pipelines.
+Action Steps:
+Set up a Google Cloud account if you don’t already have one.
+
+Install the Apache Beam SDK on your local machine:
+pip install apache-beam[gcp]
+Familiarize yourself with the Beam Python SDK by reading through the official documentation.
+------------------------------------------------------------------------------------------------------------------------------------------------
+Day 2: Batch Processing in Apache Beam
+
+Batch Pipeline:
+Understand how to build a batch pipeline using Apache Beam.
+Learn about windowing, triggers, and watermarks in the context of batch processing.
+
+Basic Example:
+Build a simple batch pipeline to read from a text file, perform a transformation (e.g., word count), and write the result to a BigQuery table.
+
+Execution in Dataflow:
+Learn how to execute your Beam pipeline on Google Cloud Dataflow.
+Learn how to monitor the Dataflow jobs in the GCP Console.
+
+Action Steps:
+Write a batch processing pipeline that reads input from Cloud Storage, performs a transformation, and stores the output in BigQuery.
+
+Sample code:
+import apache_beam as beam
+from apache_beam.io.gcp.bigquery import WriteToBigQuery
+
+def run():
+    pipeline = beam.Pipeline()
+    
+    # Read from Cloud Storage
+    lines = pipeline | 'Read File' >> beam.io.ReadFromText('gs://your-bucket/input.txt')
+    
+    # Perform a simple transformation
+    words = lines | 'Split Words' >> beam.FlatMap(lambda line: line.split())
+    
+    # Write to BigQuery
+    words | 'Write to BigQuery' >> WriteToBigQuery('your-project:your_dataset.your_table')
+
+    pipeline.run()
+
+if __name__ == '__main__':
+    run()
+----------------------------------------------------------------------------------------------------------------------------------------
+Day 3: Stream Processing in Apache Beam
+
+Stream Processing Pipeline:
+Learn how to set up a streaming pipeline using Apache Beam.
+Focus on real-time processing of data using Pub/Sub as the data source.
+
+Windowing & Triggers:
+Learn how to apply windowing to the streaming data and how triggers control when to process the data.
+Understand the different types of windows: Fixed, Sliding, and Session windows.
+
+Example:
+Create a streaming pipeline that reads data from Pub/Sub, performs transformations, and writes the output to BigQuery.
+
+Action Steps:
+Set up a Pub/Sub topic and create a streaming pipeline that reads from it.
+
+Sample code for streaming pipeline:
+from apache_beam.io.gcp.pubsub import ReadFromPubSub
+from apache_beam.transforms.window import FixedWindows
+
+def run():
+    pipeline = beam.Pipeline()
+
+    # Read messages from Pub/Sub
+    messages = pipeline | 'Read from PubSub' >> ReadFromPubSub(subscription='projects/your-project/subscriptions/your-subscription')
+
+    # Apply windowing
+    windowed_data = messages | 'Window into Fixed Intervals' >> beam.WindowInto(FixedWindows(60))
+
+    # Write to BigQuery
+    windowed_data | 'Write to BigQuery' >> WriteToBigQuery('your-project:your_dataset.your_table')
+
+    pipeline.run()
+
+if __name__ == '__main__':
+    run()
+-------------------------------------------------------------------------------------------------------------------------------------
+Day 4: Advanced Topics in Apache Beam
+
+Stateful Processing:
+Learn how to use state and timers for complex data processing, such as maintaining aggregates over time.
+
+Side Inputs:
+Learn how to use side inputs to bring external data into a pipeline for enrichments or lookups.
+
+Error Handling & Debugging:
+Understand how to handle errors and failures in your Dataflow jobs.
+Learn how to view logs in the GCP Console and debug common issues.
+
+Action Steps:
+Implement stateful processing to track and aggregate values in a pipeline.
+Set up side inputs to enrich your streaming data (e.g., adding metadata to the stream).
+--------------------------------------------------------------------------------------------------------------------------------------
+Day 5: Optimization, Best Practices, and Final Review
+
+Pipeline Optimization:
+Learn techniques to optimize your pipeline performance, including parallelism, batching, and using windowing efficiently.
+
+Monitoring and Troubleshooting:
+Explore how to monitor the performance of Dataflow jobs via Stackdriver logs, Dataflow monitoring, and metrics.
+
+Best Practices:
+Review best practices for writing efficient, scalable pipelines.
+Learn about pipeline versioning and maintenance.
+-------------------------------------------------------------------------------------------------------------------------------------------
+Action Steps:
+
+Review everything you’ve learned over the past four days.
+Build a complete pipeline that processes both batch and streaming data and run it on Dataflow.
+Test performance under load and monitor job execution.
+
+Key Resources to Learn:
+Apache Beam Documentation
+Google Cloud Dataflow Documentation
+Google Cloud Pub/Sub
+Dataflow Quickstart
+By following this guide, you'll have a solid understanding of Dataflow with Apache Beam in 5 days. This preparation will help you confidently tackle interview questions related to stream and batch processing, and your GCP data engineering knowledge will shine! Good luck! 🚀

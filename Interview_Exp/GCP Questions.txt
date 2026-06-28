@@ -1,0 +1,166 @@
+Potentital interview questions on GCP dataproc, BigQuery, Cloud Build to Data engineer in interview for experience of 2-3 years.
+Complexity: Low,Medium,High
+-----------------------------------------------------------------------------------------------------
+GCP Dataproc Interview Questions
+Low Complexity
+1.What is GCP Dataproc, and how does it work?
+1.What are the main components of Dataproc?
+1.How do you submit a Spark or Hadoop job in Dataproc?
+1.How do you create a Dataproc cluster using the GCP Console?
+1.What are initialization actions in Dataproc?
+
+Medium Complexity
+2.How does Dataproc compare with traditional on-prem Hadoop clusters?
+2.What are the different cluster scaling options in Dataproc?
+2.How does Dataproc handle job scheduling?
+2.How can you optimize a Dataproc job to reduce costs?
+2.Explain how Dataproc integrates with BigQuery for data processing.
+
+High Complexity
+3.How do you enable Kerberos authentication in Dataproc?
+3.Explain the role of autoscaling in Dataproc and how to configure it.
+3.How can you configure Dataproc to work with a custom VPC and firewall rules?
+3.How do you debug a failing Spark job in Dataproc?
+3.How do you set up a Dataproc cluster with custom machine types and preemptible instances?
+-----------------------------------------------------------------------------------------------------
+BigQuery Interview Questions
+Low Complexity
+1.What is BigQuery, and how does it differ from traditional relational databases?
+1.What are the key advantages of using BigQuery?
+1.What are datasets and tables in BigQuery?
+1.How do you query data in BigQuery using SQL?
+1.What is the difference between BigQuery Standard SQL and Legacy SQL?
+
+Medium Complexity
+2.How does BigQuery handle partitioned and clustered tables?
+2.Explain the concept of BigQuery slots and how they impact query performance.
+2.What is the difference between WITH (Common Table Expressions) and temporary tables in BigQuery?
+2.How do you optimize BigQuery queries for better performance and cost efficiency?
+2.How does BigQuery pricing work, and how can you control query costs?
+
+High Complexity
+3.How do you set up access control and IAM roles in BigQuery?
+3.What are materialized views in BigQuery, and how do they improve performance?
+3.Explain how BigQuery BI Engine works and when to use it.
+3.How do you automate data ingestion from Cloud Storage into BigQuery?
+3.What are federated queries in BigQuery, and how do they work with external sources like Cloud Storage and Cloud SQL?
+---------------------------------------------------------------------------------------------------
+Cloud Build Interview Questions
+Low Complexity
+1.What is Cloud Build, and how does it work?
+1.What are the main components of a Cloud Build pipeline?
+1.How do you define build steps in Cloud Build?
+1.What file format is used to define build configurations in Cloud Build?
+1.How do you trigger a Cloud Build job manually?
+
+Medium Complexity
+2.How can you automate deployments using Cloud Build?
+2.What are Cloud Build triggers, and how do they work?
+2.How do you integrate Cloud Build with Cloud Source Repositories or GitHub?
+2.Explain how to use Cloud Build substitutions to manage dynamic variables.
+2.How do you monitor and debug failed builds in Cloud Build?
+
+High Complexity
+3.How do you implement a multi-step build process using Cloud Build?
+3.What are Cloud Build private pools, and how do they work?
+3.How do you secure Cloud Build pipelines using IAM roles and permissions?
+3.Explain how Cloud Build integrates with Artifact Registry for CI/CD pipelines.
+3.How can you use Cloud Build for infrastructure automation using Terraform?
+---------------------------------------------------------------------------------------------------
+GCP Cloud Functions Interview Questions
+
+Low Complexity
+What is GCP Cloud Functions, and how does it work?
+What are the key use cases for Cloud Functions in data engineering?
+What are the supported programming languages for Cloud Functions?
+How do you trigger a Cloud Function using Pub/Sub?
+What is the difference between an HTTP-triggered and event-driven Cloud Function?
+
+Medium Complexity
+How do you manage environment variables in Cloud Functions?
+How do you deploy a Cloud Function using the GCP Console and gcloud CLI?
+What are cold starts in Cloud Functions, and how do you mitigate them?
+How do you integrate Cloud Functions with BigQuery for real-time data processing?
+What are the key security best practices when using Cloud Functions?
+
+High Complexity
+How do you handle retries and failures in Cloud Functions?
+How can you optimize the performance of a Cloud Function to reduce latency?
+How do you monitor and debug a failing Cloud Function using Cloud Logging?
+How do you manage dependencies in Cloud Functions using requirements.txt or package.json?
+What are VPC connectors in Cloud Functions, and why are they used?
+------------------------------------------------------------------------------------------------------
+GCP Cloud Data Fusion Interview Questions
+
+Low Complexity
+What is Cloud Data Fusion, and how does it work?
+What are the key components of Cloud Data Fusion?
+How do you create a pipeline in Cloud Data Fusion?
+What is the difference between batch and streaming pipelines in Cloud Data Fusion?
+What is the purpose of Wrangler in Cloud Data Fusion?
+
+Medium Complexity
+How do you schedule and automate Data Fusion pipelines?
+How do you configure Cloud Data Fusion to read and write from BigQuery?
+What are the different types of transformations available in Data Fusion?
+How do you enable lineage tracking in Cloud Data Fusion?
+How can you monitor and debug failures in Data Fusion pipelines?
+
+High Complexity
+How do you integrate Cloud Data Fusion with on-prem databases?
+What are macros in Data Fusion, and how do they help in parameterizing pipelines?
+How do you optimize the performance of a Data Fusion pipeline?
+How do you handle schema evolution in Cloud Data Fusion?
+What is the role of Cloud Data Fusion in a modern data lake architecture?
+-------------------------------------------------------------------------------------------------------
+GCP Pub/Sub Interview Questions
+
+Low Complexity
+What is GCP Pub/Sub, and how does it work?
+What are topics and subscriptions in Pub/Sub?
+How do you create a topic and a subscription in Pub/Sub?
+What are the different types of subscriptions in Pub/Sub?
+What is the difference between pull and push subscriptions?
+
+Medium Complexity
+How do you handle duplicate messages in Pub/Sub?
+How do you configure message retention and expiration policies in Pub/Sub?
+How do you secure Pub/Sub topics using IAM roles?
+How does Pub/Sub ensure message ordering?
+How do you integrate Pub/Sub with Cloud Functions for event-driven processing?
+
+High Complexity
+How do you implement a dead-letter queue (DLQ) in Pub/Sub?
+How do you optimize the throughput of a Pub/Sub system?
+How do you process large-scale streaming data efficiently using Pub/Sub?
+How do you ensure exactly-once processing in Pub/Sub with Dataflow?
+What are Pub/Sub Lite and its advantages over standard Pub/Sub?
+-------------------------------------------------------------------------------------------------------
+GCP Cloud Composer (Apache Airflow) Interview Questions
+
+Low Complexity
+What is Cloud Composer, and how does it work?
+What are DAGs in Apache Airflow?
+What are the key components of an Airflow DAG?
+How do you schedule a DAG in Cloud Composer?
+What is the difference between Cloud Composer and a self-hosted Airflow setup?
+
+Medium Complexity
+How do you trigger an Airflow DAG manually?
+How do you pass parameters between tasks in an Airflow DAG?
+What are task dependencies in Airflow, and how do you define them?
+How do you integrate Cloud Composer with BigQuery and Cloud Storage?
+How do you handle failures and retries in Cloud Composer?
+
+High Complexity
+How do you manage Airflow connections and variables in Cloud Composer?
+How do you implement data quality checks in an Airflow DAG?
+How do you optimize the performance of an Airflow DAG in Cloud Composer?
+How do you use KubernetesPodOperator in Cloud Composer?
+How do you scale Cloud Composer for large-scale data pipelines?
+---------------------------------------------------------------------------------------------------
+Summary
+Cloud Functions: Focuses on event-driven architectures, triggers, and optimization.
+Cloud Data Fusion: Covers ETL pipeline orchestration, transformations, and performance tuning.
+Pub/Sub: Examines messaging, ordering, deduplication, and integrations.
+Cloud Composer: Deals with Apache Airflow DAGs, dependencies, monitoring, and scaling.

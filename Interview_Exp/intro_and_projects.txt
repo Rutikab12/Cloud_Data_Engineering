@@ -1,0 +1,178 @@
+“Hey, hi, I’m Rutik. I’ve been working as a Data Engineer at Vodafone for about three years, mainly focusing on building and automating data pipelines on GCP. I’ve worked quite a bit with Data Fusion, Dataflow, BigQuery, and Airflow, and I mostly use Python and SQL for writing transformation logic and data quality checks. I’ve also had the chance to use PySpark here and there for tasks that needed a bit more flexibility. So that’s what my day-to-day as a data engineer looks like.”
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Updated and Polished Version (with your new additions)
+
+“Sure! One of my main projects at Vodafone was automating the SAP Callidus-based commission calculation process on GCP. The idea was to make it faster, accurate, and more reliable.
+
+We structured it into five main stages — ingestion, transformation, reconciliation, calculation, and payment.
+
+For ingestion, we used Cloud Functions and Pub/Sub to detect new files in Cloud Storage, which triggered an Airflow DAG to start the pipeline.
+
+The core transformation logic was handled in Data Fusion, where I built reusable, parameterized pipelines. I also used Python and SQL to implement business rules and validation checks during the transformation phase.
+
+For the reconciliation stage, I used PySpark to compare source and processed datasets, ensuring accuracy before loading final data into BigQuery.
+
+The calculation process was also part of the pipeline, and once calculations were complete, I generated Excel outputs using Python scripts within the same Airflow DAG, making them downloadable directly for business stakeholders.
+
+In the payment stage, I used Python again to create PDF reports summarizing commission details and KPIs, which were automatically shared with relevant teams.
+
+The entire workflow was orchestrated through Airflow, managing dependencies, retries, and notifications. This made the whole process fully automated — from file arrival to stakeholder reporting.
+
+Overall, this setup reduced manual effort significantly, cut processing time by about 20%, and provided stakeholders with automated, ready-to-use reports.”
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+⚡ 1-Minute Project Summary (Your Elevator Pitch)
+
+“Sure! One of my main projects at Vodafone was automating the SAP Callidus-based commission calculation process using GCP.
+
+The pipeline had five stages — ingestion, transformation, reconciliation, calculation, and payment. We used Cloud Functions and Pub/Sub to detect new files in Cloud Storage, which triggered an Airflow DAG.
+
+In the transformation stage, I worked on Data Fusion pipelines for most ETL logic and used Python and SQL for custom transformations and validation checks.
+
+During reconciliation, I used PySpark to compare pre- and post-processed data and ensure data accuracy before loading to BigQuery.
+
+After the calculation phase, I generated Excel outputs for business users and PDF reports for payment summaries — both automated using Python scripts within Airflow DAGs.
+
+Overall, this setup made the entire process fully automated, reduced manual effort, and gave stakeholders ready-to-use outputs right after each cycle.”
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+⚙️ Alteryx Workflow Migration to GCP – Interview Explanation (Structured & Polished)
+
+“Sure! Another key project I’ve worked on at Vodafone was the migration of legacy Alteryx workflows to GCP. The idea was to modernize the existing system, automate the entire process, and make it scalable and easier to maintain.
+
+Just like our other data projects, this one also followed five main stages — ingestion, transformation, reconciliation, calculation, and payment.
+
+For ingestion, since this was a batch-driven process, the files were uploaded by users through a front-end portal and landed in designated folders in Cloud Storage in parquet format. Behind the scenes, these files were encrypted and then picked up by an Apache Beam (Python) pipeline running on Dataflow, which loaded the data into BigQuery staging tables.
+
+Once the data was in BigQuery, our Data Fusion pipelines handled the transformation, reconciliation, and calculation stages. We created config-driven, reusable pipelines so that new workflows could be deployed quickly without hardcoding transformations.
+
+The outputs from the calculation stage were stored in BigQuery and also exported as Excel files, which were made accessible to stakeholders through our internal front-end portal for quick review and approval.
+
+Finally, during the payment process, we fetched data from the calculation tables, performed payment-related logic within Data Fusion, and generated PDF reports using Python. These reports were shared with stakeholders via the same portal.
+
+The entire workflow was orchestrated and monitored through Airflow, managing dependencies, scheduling, and error handling. Overall, this migration made the system completely cloud-native, improved maintainability, and reduced manual effort significantly.”
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+⭐ 60–90 Sec Interview-Ready Summary (Polished & Realistic)
+
+“Sure! Another key project I handled at Vodafone was migrating legacy Alteryx workflows to a fully automated, cloud-native solution on GCP. The goal was to modernize the system, reduce manual effort, and streamline commission-related processing.
+
+The workflow began with Excel files being uploaded by users to Cloud Storage, and these files were GPG-encrypted. As soon as a file arrived, our ingestion layer kicked in. I built an Apache Beam pipeline running on Dataflow to automatically decrypt the GPG file, read the Excel content, validate the schema, standardize it, and load it into BigQuery staging tables.
+We chose Dataflow here because we needed early preprocessing like decryption, validation, metadata creation, and Excel parsing — all of which are easier and more controlled in Beam compared to Data Fusion.
+
+Once the cleaned data reached BigQuery, we used Cloud Data Fusion for transformation, reconciliation, and calculation. These pipelines were config-driven and reusable, so onboarding new workflows didn’t require rebuilding logic. All business rules, mappings, and transformations were parameterized.
+
+After calculations were complete, results were exported back as Excel reports for business teams, and in the payment stage, we generated PDF summaries using Python. These outputs were made available through our internal front-end portal.
+
+The entire system was orchestrated through Airflow, which handled scheduling, triggering, retries, and monitoring, making the process fully automated end-to-end — from file arrival to validated reports.
+Overall, this migration improved maintainability, eliminated manual steps, and made the pipeline far more scalable and reliable.”
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+✨ Optional Short Version (if time is tight)
+
+“One of my other projects was migrating our Alteryx workflows to GCP. This involved five stages — ingestion, transformation, reconciliation, calculation, and payment.
+
+The files uploaded by users landed in GCS, were picked up by an Apache Beam pipeline on Dataflow, and loaded into BigQuery.
+
+Then, Data Fusion handled the rest of the ETL flow, and I used Airflow to orchestrate the entire process. The outputs were made available to stakeholders in both Excel and PDF formats through our internal portal.
+
+Overall, this migration made the system completely automated, cloud-native, and much easier to manage.”
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+🎯 Answer: Why Did You Use Different Tools for Similar Project Structures?
+
+“That’s a great question. Both projects had a similar structure — ingestion, transformation, reconciliation, calculation, and payment — but the choice of tools depended on the nature of the data and the business requirements.
+
+For the Alteryx to GCP migration, it was a batch-driven process where files were uploaded through a front-end portal at fixed intervals. We chose Apache Beam on Dataflow because it’s ideal for batch ingestion and could handle file encryption, schema validation, and loading into BigQuery efficiently. It also gave us a lot of reusability for ingestion logic across multiple workflows.
+
+On the other hand, in the SAP Callidus automation project, we needed more flexibility in data reconciliation and transformation logic, especially to validate complex commission calculations. So, I used PySpark for those reconciliation stages — it gave us the control we needed to handle conditional joins, aggregations, and record-level validation efficiently before pushing data to BigQuery.
+
+
+So even though both pipelines followed the same overall framework, the tool choice was always driven by the specific data volume, frequency, and transformation complexity. In short, I focused on using the right GCP-native or compatible tool for each scenario rather than trying to force a single approach everywhere.”
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+⭐ Your 60–90 Second Interview Answer
+
+“In our commission automation project, most of the ETL and transformation logic was built using Data Fusion, but for the reconciliation stage I switched to PySpark on Dataproc. The reason was that reconciliation involved complex, rule-heavy comparisons—things like multi-column joins, missing vs extra record checks, tolerance-based amount matching, and generating detailed mismatch buckets. These types of operations become very cumbersome in Data Fusion, both in terms of maintainability and flexibility.
+
+In PySpark, I could express the same logic more cleanly, with better performance and much easier debugging. Even though our daily volume was only around 400k records, the complexity of comparisons made Spark the better fit. It wasn’t a cost concern because we used small, ephemeral Dataproc clusters that spin up and down automatically, so cost stayed very low.
+
+This didn’t break the architecture either—Airflow remained the centralized orchestrator, triggering both Data Fusion and PySpark steps seamlessly. In fact, this approach made the overall pipeline more modular, accurate, and easier to maintain. So the decision to use PySpark wasn’t about volume—it was about choosing the tool that gave the best combination of readability, performance, and reliability for a critical validation step.”
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+You can add:
+
+“I’ve realized over time that even if two pipelines look similar, the ingestion pattern, data shape, or stakeholder expectations can make a huge difference in tool selection. That’s where being hands-on with multiple frameworks really helps.”
+
+That single line shows maturity and design thinking — it leaves a very good impression.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Short Interview Version (Memorize This)
+
+“GPG encryption is client-side encryption done before data enters GCP. It uses public/private keys, and we decrypt it in the pipeline.
+
+GCS encryption is server-side encryption automatically applied by Google when data is stored in Cloud Storage — either with Google-managed keys or CMEK.
+
+Cloud Vault / Secret Manager is where we securely store sensitive keys and credentials, and they themselves are encrypted using KMS.
+
+In our pipeline, file-level encryption was handled by GPG, storage-level encryption by GCS, and key-level security by Secret Manager/KMS.”
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+🎯 How To Deliver This In Interview
+
+Start with business problem (1 min)
+
+Explain architecture (1 min)
+
+Walk through pipeline stages (2–3 min)
+
+Emphasize your ownership (1 min)
+
+Be ready for deep dive on:
+
+Idempotency
+
+Reconciliation logic
+
+Performance optimization
+
+Failure handling
+
+BigQuery partitioning/clustering
+
+here is project I have worked on:
+
+Vodafone sells different types of products and offers variety of servies to its customers , hence to keep track of all the agent payments at one place, Vodafone is building a unified platform to calculate commission for their agents using cloud native architecture.
+There is one frontend part to upload and run the calculation schemes and backend part which contains of workflows which supports frontend using gcp cloud components.
+So there are lot of schemes and I am involved in one of scheme Indirect and Franchise for which I developed workflows.
+GCP tools we have used here are Data Fusion, DataFlow, PySpark , BigQuery, Cloud Functions , Pub/Sub , Cloud Storage, and Composer for Airflow Orchestration along with Python for regular programatic changes.
+Project contains of stages like below : Ingestion, transformation, reconcillation ,calculation and payments
+
+Ingestion of workflows is done via two ways:
+automated transactional files and manual upload of reference files
+(1-2M daily records automatically)
+every data file is assigned a unique_batchid and loadtimestamp along with file_name.
+File_name , record count and schema is recorded in a audit table to ensure idempotent design.
+once done, data is stored at staging layer.
+
+Transformation step will pick up this data and do certain validation checks.
+Like schema validation, data type checks , null handling.
+Also apply some set of rules required to prepare data for calculation.
+once done, data is stored at staging table and record count and a file is made downloadable to users at frontend layer.
+
+Reconcillation step uses couple of reference files along with source data to ensure some key metrics such as:
+event_types , agent counts , agents_clients and orders are aligned and correct.
+by matching it up with source data for the current calculation process and financial year.
+if it didn't match, records are sent to Dead Letter Queue and sent for correction.
+once done, data summary is presented at frontend layer and data is stored at staging layer.
+
+Calculation step picks up the data from reconciliation stage.
+here we apply set of rules to calculate commission for each agents , divide the data outputs according to requirements
+and store at staging table first and then once key metrics check is done on calculated amount , it is stored in gold table.
+At this stage, we make output files downloadable to users for validating the commission amount for each agents.
+once confirmed and approved at frontend layer we go and release payments statments.
+
+Payments stage is just consolidating all the data from calculation processes for each schemes and building payments statements.
+Make those reports available to users and once approved from commission manager, those are released via email to payees. 

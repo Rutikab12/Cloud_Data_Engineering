@@ -1,0 +1,262 @@
+Hey GPT, give me top 100 Apache Beam questions asked to data engineer for experience 2-3 years. Keep complexity low,medium,high.
+**********************************************************************************************************************
+Low Complexity
+What is Apache Beam?
+Explain the key components of Apache Beam.
+What are PCollections in Apache Beam?
+What is the difference between batch and stream processing in Apache Beam?
+What is a pipeline in Apache Beam?
+How do you define a transformation in Apache Beam?
+What are ParDo and Map in Apache Beam?
+
+How does Apache Beam handle data distribution and parallelism?
+What are the built-in windowing strategies in Apache Beam?
+Explain what a "trigger" is in Apache Beam.
+How do you apply a custom transformation in Apache Beam?
+What is a DoFn in Apache Beam?
+How do you use ParDo to apply a function to elements in a PCollection?
+What is the role of the Pipeline class in Apache Beam?
+What are sources and sinks in Apache Beam?
+How does Apache Beam handle stateful processing?
+What is the difference between a PCollection and an RDD in Apache Spark?
+
+How do you create a pipeline in Apache Beam using Python or Java?
+What is the role of the windowing concept in Apache Beam?
+How do you define a custom window in Apache Beam?
+How does Beam handle late data?
+What is the difference between fixed, sliding, and session windows in Apache Beam?
+What is the concept of "watermarks" in Apache Beam?
+What is a side input in Apache Beam?
+Explain the use of GroupByKey in Apache Beam.
+What is the role of WriteToText in Apache Beam?
+
+How do you use Apache Beam with GCP services like BigQuery or Cloud Storage?
+What is the difference between "bounded" and "unbounded" data sources in Apache Beam?
+What are the main differences between batch and streaming pipelines in Beam?
+How do you handle errors or retries in Apache Beam pipelines?
+**********************************************************************************************************************
+Medium Complexity
+How do you use windowing with time-based triggers in Apache Beam?
+What are some of the common use cases for Apache Beam?
+What are the different types of Beam runners, and how do they differ?
+How does Beam integrate with Kafka for stream processing?
+What is a pipeline runner, and how does Apache Beam work with Google Cloud Dataflow?
+
+How do you implement aggregation functions in Apache Beam?
+Explain the concept of DoFn vs ParDo in Beam.
+What is the difference between Pipeline.run() and Pipeline.getModel() in Apache Beam?
+How can you optimize Apache Beam pipelines for performance?
+How do you use CombinePerKey in Apache Beam?
+What is the importance of checkpoints in Apache Beam?
+What is a Reshuffle in Apache Beam?
+How do you combine multiple PCollections in Apache Beam?
+What is the purpose of CoGroupByKey in Apache Beam?
+
+How do you implement error handling in a Beam pipeline?
+Explain how to implement State and Timers in Apache Beam.
+How do you use Window.into() in Apache Beam?
+How does Apache Beam support event time processing?
+What is the role of Combine in Apache Beam, and how does it differ from GroupByKey?
+What is the difference between Create and Read transforms in Apache Beam?
+What is the role of the Metrics class in Apache Beam?
+How do you perform aggregation and reduce operations in Apache Beam?
+What are custom aggregators in Apache Beam?
+What is Flatten used for in Apache Beam?
+
+What is a Bounded data source in Apache Beam?
+How does Apache Beam handle late data and out-of-order data?
+How do you implement a custom serializer/deserializer in Apache Beam?
+What are the best practices for structuring Apache Beam pipelines?
+What are some performance tuning techniques in Apache Beam?
+How do you use the Map function in Apache Beam?
+What is the purpose of the Wait transform in Apache Beam?
+How do you use Read and Write transforms in Apache Beam with Cloud Storage?
+How can you integrate Apache Beam with GCP Pub/Sub for stream processing?
+
+What are the main differences between Dataflow and Spark for stream processing?
+What is a KeyedWorkItem in Apache Beam?
+How do you handle error handling in DoFns?
+How does Apache Beam use Transform for partitioning data?
+How do you implement multi-windowing in Apache Beam?
+How does Beam handle shuffling data across workers?
+What is the purpose of the SideInput in Apache Beam, and how does it work?
+What are the differences between using a PCollectionView and a SideInput?
+What is the purpose of ParDo with side inputs in Apache Beam?
+How do you handle state in Apache Beam's DoFn?
+
+What are state and timers in Apache Beam, and when do you need them?
+How can you use GroupByKey and CoGroupByKey in a Beam pipeline?
+**********************************************************************************************************************
+High Complexity
+How do you integrate Apache Beam with GCP BigQuery for data processing?
+Explain the difference between Combine and GroupByKey in Apache Beam with examples.
+How does Apache Beam handle backpressure in streaming pipelines?
+What is the architecture of Google Cloud Dataflow, and how does it relate to Apache Beam?
+How do you implement a custom windowing strategy in Apache Beam?
+How can you ensure exactly-once processing semantics in Apache Beam?
+Explain how to implement custom triggers in Apache Beam.
+How do you perform real-time stream processing with Apache Beam using Apache Kafka?
+What are the limitations of batch processing in Apache Beam compared to stream processing?
+
+How do you handle failures in Apache Beam and perform retries in case of errors?
+What is the role of the ParDo transform, and how does it handle side inputs and outputs?
+How do you perform joins and windowing across multiple PCollections in Apache Beam?
+What are the scalability considerations when using Apache Beam for processing large datasets?
+How do you integrate Apache Beam with multiple GCP services like BigQuery, Cloud Pub/Sub, and Cloud Storage?
+How does Apache Beam handle exactly-once semantics in a distributed environment?
+What are the trade-offs between using Apache Beam and other stream processing systems like Flink and Spark Streaming?
+How do you implement a custom source and sink in Apache Beam?
+What are some strategies for tuning the performance of an Apache Beam pipeline running on Google Cloud Dataflow?
+What are the primary challenges in handling stateful processing and timers in Apache Beam?
+How can you process unbounded streams of data with exactly-once semantics in Apache Beam?
+
+How do you handle out-of-order events and late data in Apache Beam while maintaining high throughput?
+What are the security considerations when using Apache Beam with cloud-based runners like Dataflow?
+How do you implement shuffling with large data sets in Apache Beam efficiently?
+How do you handle dynamic windowing based on user input or external events in Apache Beam?
+How do you implement and deploy a Beam pipeline for real-time stream processing on Google Cloud Platform?
+
+--------------------------------------------------
+
+🔹 Low Complexity (Basic Concepts - 15 Questions)
+What is Apache Beam? How does it work with Google Cloud Dataflow?
+Explain the key components of Apache Beam (PCollection, PTransform, Pipeline, and Runner).
+What are the different Beam Runners? Why is Dataflow the preferred runner on GCP?
+How do you define a simple Apache Beam pipeline that reads data from a text file and writes it to GCS?
+What are bounded and unbounded data in Apache Beam? How does Dataflow handle them?
+What is the difference between ParDo and MapElements in Apache Beam?
+How do you use DoFn in Apache Beam? Provide a simple Python example.
+Explain the difference between GroupByKey and CombinePerKey in Apache Beam.
+How do you apply filters on a PCollection in Apache Beam?
+What are side inputs in Apache Beam? Provide an example.
+How do you handle missing or null values while processing data in Beam?
+Explain the purpose of windowing in Apache Beam.
+What is the difference between Fixed Windowing and Sliding Windowing in Apache Beam?
+How do you set up the execution of an Apache Beam pipeline using Google Cloud Dataflow?
+How do you monitor and debug an Apache Beam pipeline in Dataflow?
+
+
+🔹 Medium Complexity (Scenarios & Code - 20 Questions)
+How do you read data from a GCS bucket and write it to BigQuery using Apache Beam? (Code Example)
+Write an Apache Beam pipeline that reads JSON data from Pub/Sub and writes it to BigQuery.
+How do you use CombineFn in Apache Beam? Provide an example of an average computation.
+What is the difference between Stateful and Stateless DoFn in Apache Beam?
+Write an Apache Beam pipeline that extracts, transforms, and loads (ETL) CSV data from GCS to BigQuery.
+How do you handle late data in Apache Beam?
+What is the role of Watermarks in Apache Beam?
+How does Apache Beam handle schema evolution when writing to BigQuery?
+How do you perform a join operation on two PCollections in Apache Beam?
+What are the different triggers in Apache Beam? Explain with a real-world scenario.
+How do you implement session windowing in Apache Beam? Provide an example.
+What is a side output in Apache Beam? Provide a use case and an example.
+How can you optimize an Apache Beam pipeline for cost-efficiency on Google Cloud Dataflow?
+How do you perform deduplication of streaming data in Apache Beam?
+Explain the difference between Streaming and Batch processing in Apache Beam.
+Write an Apache Beam pipeline that reads data from BigQuery, applies transformations, and writes back to another BigQuery table.
+How do you handle schema mismatch issues while writing data to BigQuery from Apache Beam?
+What are the key performance tuning techniques for Apache Beam pipelines running on Dataflow?
+How does Google Cloud Dataflow handle autoscaling and worker failures?
+Explain the role of the Dataflow Shuffle in optimizing pipeline performance.
+
+
+🔹 High Complexity (Advanced Scenarios & Edge Cases - 15 Questions)
+How do you implement exactly-once processing in an Apache Beam streaming pipeline?
+Write an Apache Beam pipeline that aggregates user clicks from Pub/Sub and updates a real-time leaderboard in BigQuery.
+How do you handle out-of-order data in Apache Beam using event-time processing?
+How does Dataflow's Streaming Engine improve Apache Beam pipeline performance?
+Write an Apache Beam pipeline that reads Avro files from GCS, applies transformations, and writes the output in Parquet format.
+How do you implement custom serialization in Apache Beam for complex data types?
+How do you debug performance bottlenecks in an Apache Beam pipeline running on Dataflow?
+What are fused stages in Dataflow? How do they impact performance?
+Write an Apache Beam pipeline that performs a complex transformation involving multiple PCollections and joins the data before writing to BigQuery.
+How do you use external databases (e.g., Spanner, Bigtable) as sources and sinks in Apache Beam?
+Explain how Google Cloud Dataflow handles fault tolerance and retries in a streaming pipeline.
+How do you implement late arrival handling using triggers and accumulation modes in Apache Beam?
+How do you apply machine learning inference in an Apache Beam pipeline (e.g., using TensorFlow or Vertex AI)?
+What is Dynamic Work Rebalancing in Apache Beam? How does it impact performance on Dataflow?
+Explain how Apache Beam handles global aggregations in a streaming pipeline with an example.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+✅ Core Transform Practice
+		Running Sum Per User
+		→ Maintain a cumulative sum of purchases per user.
+
+		Deduplicate Events by ID
+		→ Eliminate duplicate entries from a streaming source using stateful processing.
+
+		Filter Out Null or Empty Values
+		→ Remove rows where any field is missing or blank.
+
+		Extract Top N Elements Per Key
+		→ For each category, emit the top 3 highest scores.
+
+		Group Events by Day
+		→ Bucket log events by event timestamp's day using time-based windows.
+
+		Swap Key-Value Pairs
+		→ Reverse (user_id, item) to (item, user_id) using KvSwap.
+
+		Count Words Per File
+		→ For a collection of text files, count how many times each word appears per file.
+
+		Join Two PCollections (Inner Join)
+		→ Perform a join between user metadata and purchase events.
+
+		Window Events into 1-Minute Fixed Windows
+		→ Count the number of messages in each 1-minute interval.
+
+		Sessionize Clickstream Events
+		→ Group user clicks into sessions based on inactivity timeout (e.g., 30s gap).
+
+🧠 Stateful & Timers
+		Detect Anomalies with Stateful Counters
+		→ If a user sends more than 5 messages in 10 seconds, emit an alert.
+
+		Emit a Value Only After 3 Events Per Key
+		→ Wait until 3 elements are seen for a key, then emit their average.
+
+		Detect First Time a User Logs In
+		→ Use state to detect first-seen users and filter repeated ones.
+
+		Buffer Elements for 10 Seconds, Then Emit
+		→ Use timers to delay emitting elements for batching.
+
+		Sliding Average Over Last N Events Per Key
+		→ Maintain a rolling average of last 5 values per user.
+		
+
+🧰 Side Inputs & Outputs
+		Enrich Events with Reference Data (Side Input)
+		→ Add country names to IP addresses using a side input dictionary.
+
+		Tag Bad Data to a Side Output
+		→ Send malformed records to a dead-letter PCollection using side outputs.
+
+		Broadcast Config File to All Workers
+		→ Load a small JSON config and use it to filter events.
+		
+
+📦 IO & Pipelines
+		Read JSONL from GCS, Transform, Write to BQ
+		→ Parse JSON lines, flatten structure, write to BigQuery.
+
+		Stream from Pub/Sub, Count Messages Per Minute
+		→ Use windowing + aggregation in a streaming pipeline.
+
+		Read From BQ, Transform to CSV, Write to GCS
+		→ Convert rows to CSV strings and output to cloud storage.
+
+		Read a Text File, Emit Line Numbers
+		→ Prefix each line with a counter (e.g., Line 1: ...)
+		
+
+📊 Aggregation & Patterns
+		Track Maximum Value Per User in Real-Time
+		→ Use stateful ParDo to update and emit max value per key.
+
+		Count Number of Unique Users Per Day
+		→ Use Distinct or sets to track unique keys in daily windows.
+
+		Detect Repeated Failures Within Time Window
+		→ Alert if a device reports 3 or more errors within 5 minutes.
